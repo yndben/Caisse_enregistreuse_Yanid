@@ -2,9 +2,13 @@
 #include <stdio.h>
 #include <time.h>
 
+double calcule_monnaie(double a, double b){
+	return b-a;
+}
+
 int main(){
 	srand(time(NULL));
-	double valeur_a_payer = (double)(rand() % 50000) / 100.0; 
+	double valeur_a_payer = (double)(rand() % 50000) / 100.0;
 	double valeur_donne = 0;
 	printf("Montant a payer: Rs %.2f\n", valeur_a_payer);
 
@@ -17,5 +21,7 @@ int main(){
 		else 
 			printf("OK la somme est suffisant. Veuillez patienter\n");
 	}while(valeur_donne < valeur_a_payer);
+	double monnaie = calcule_monnaie(valeur_a_payer, valeur_donne);
+    	printf("La monnaie a rendre est de : Rs %.2f\n", monnaie);
 	return 0;
 }
